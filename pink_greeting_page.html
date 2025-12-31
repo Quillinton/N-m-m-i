@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffc3e1 0%, #ffb6d9 25%, #ffa8d1 50%, #ff9ed8 75%, #ffc3e1 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Background decorations */
+        .background-decoration {
+            position: fixed;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            animation: orbit 20s infinite linear;
+            opacity: 0.6;
+        }
+
+        /* Hearts - Di chuyển theo quỹ đạo tròn */
+        .heart {
+            font-size: 35px;
+        }
+
+        .heart:nth-child(1) {
+            left: 50%;
+            top: 50%;
+            animation: orbit1 15s infinite linear;
+        }
+
+        .heart:nth-child(2) {
+            left: 50%;
+            top: 50%;
+            animation: orbit2 18s infinite linear;
+        }
+
+        .heart:nth-child(3) {
+            left: 50%;
+            top: 50%;
+            animation: orbit3 20s infinite linear;
+        }
+
+        .heart:nth-child(4) {
+            left: 50%;
+            top: 50%;
+            animation: orbit4 22s infinite linear;
+        }
+
+        /* Flowers - Di chuyển theo quỹ đạo elip */
+        .flower {
+            font-size: 45px;
+        }
+
+        .flower:nth-child(5) {
+            left: 50%;
+            top: 50%;
+            animation: orbitEllipse1 25s infinite linear;
+        }
+
+        .flower:nth-child(6) {
+            left: 50%;
+            top: 50%;
+            animation: orbitEllipse2 28s infinite linear;
+        }
+
+        .flower:nth-child(7) {
+            left: 50%;
+            top: 50%;
+            animation: orbitEllipse3 23s infinite linear;
+        }
+
+        /* Coffee - Di chuyển ngang qua màn hình */
+        .coffee {
+            font-size: 40px;
+        }
+
+        .coffee:nth-child(8) {
+            left: 50%;
+            top: 50%;
+            animation: orbitReverse1 30s infinite linear;
+        }
+
+        .coffee:nth-child(9) {
+            left: 50%;
+            top: 50%;
+            animation: orbitReverse2 26s infinite linear;
+        }
+
+        /* Quỹ đạo tròn cho hearts */
+        @keyframes orbit1 {
+            0% { transform: translate(-50%, -50%) rotate(0deg) translateX(250px) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) translateX(250px) rotate(-360deg); }
+        }
+
+        @keyframes orbit2 {
+            0% { transform: translate(-50%, -50%) rotate(90deg) translateX(280px) rotate(-90deg); }
+            100% { transform: translate(-50%, -50%) rotate(450deg) translateX(280px) rotate(-450deg); }
+        }
+
+        @keyframes orbit3 {
+            0% { transform: translate(-50%, -50%) rotate(180deg) translateX(220px) rotate(-180deg); }
+            100% { transform: translate(-50%, -50%) rotate(540deg) translateX(220px) rotate(-540deg); }
+        }
+
+        @keyframes orbit4 {
+            0% { transform: translate(-50%, -50%) rotate(270deg) translateX(260px) rotate(-270deg); }
+            100% { transform: translate(-50%, -50%) rotate(630deg) translateX(260px) rotate(-630deg); }
+        }
+
+        /* Quỹ đạo elip cho flowers */
+        @keyframes orbitEllipse1 {
+            0% { transform: translate(-50%, -50%) rotate(0deg) translateX(300px) translateY(-150px) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) translateX(300px) translateY(-150px) rotate(-360deg); }
+        }
+
+        @keyframes orbitEllipse2 {
+            0% { transform: translate(-50%, -50%) rotate(120deg) translateX(320px) translateY(-140px) rotate(-120deg); }
+            100% { transform: translate(-50%, -50%) rotate(480deg) translateX(320px) translateY(-140px) rotate(-480deg); }
+        }
+
+        @keyframes orbitEllipse3 {
+            0% { transform: translate(-50%, -50%) rotate(240deg) translateX(280px) translateY(-160px) rotate(-240deg); }
+            100% { transform: translate(-50%, -50%) rotate(600deg) translateX(280px) translateY(-160px) rotate(-600deg); }
+        }
+
+        /* Quỹ đạo ngược cho coffee */
+        @keyframes orbitReverse1 {
+            0% { transform: translate(-50%, -50%) rotate(360deg) translateX(340px) rotate(-360deg); }
+            100% { transform: translate(-50%, -50%) rotate(0deg) translateX(340px) rotate(0deg); }
+        }
+
+        @keyframes orbitReverse2 {
+            0% { transform: translate(-50%, -50%) rotate(180deg) translateX(310px) translateY(-120px) rotate(-180deg); }
+            100% { transform: translate(-50%, -50%) rotate(-180deg) translateX(310px) translateY(-120px) rotate(180deg); }
+        }
+
+        /* Main container */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #ffb6d9;
+        }
+
+        .input-section, .greeting-section {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .input-section.hidden, .greeting-section.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .input-section.visible, .greeting-section.visible {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .input-group {
+            margin: 30px 0;
+        }
+
+        label {
+            display: block;
+            font-size: 22px;
+            color: #d5006d;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 18px;
+            border: 3px solid #ffb6d9;
+            border-radius: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #fff8fc;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+
+        input[type="text"].error {
+            border-color: #ff0000;
+            background: #ffe0e0;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .greeting-message {
+            font-size: 28px;
+            color: #d5006d;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .name-highlight {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 32px;
+        }
+
+        .decoration-hearts {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        .error-message {
+            color: #ff0000;
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            animation: pulse 1s ease infinite;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="background-decoration">
+        <div class="floating-item heart">💕</div>
+        <div class="floating-item heart">💖</div>
+        <div class="floating-item heart">💗</div>
+        <div class="floating-item heart">💝</div>
+        <div class="floating-item flower">🌸</div>
+        <div class="floating-item flower">🌺</div>
+        <div class="floating-item flower">🌷</div>
+        <div class="floating-item coffee">☕</div>
+        <div class="floating-item coffee">☕</div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Input Section -->
+        <div class="input-section visible" id="inputSection">
+            <h1>🌸 Xin chào! 🌸</h1>
+            <div class="input-group">
+                <label for="nameInput">Họ và tên của em là:</label>
+                <input type="text" id="nameInput" placeholder="Nhập họ và tên của em..." autofocus>
+                <div class="error-message" id="errorMessage">❌ Sai rồi! Hãy nhập đúng tên em nhé! 💔</div>
+            </div>
+            <button onclick="showGreeting()">Tiếp theo ❤️</button>
+        </div>
+
+        <!-- Greeting Section -->
+        <div class="greeting-section hidden" id="greetingSection">
+            <div class="decoration-hearts">💖 ☕ 🌸 💕</div>
+            <div class="greeting-message">
+                Chào <span class="name-highlight" id="userName"></span>!
+            </div>
+            <div class="greeting-message">
+                Chúc em đầu tuần và năm mới vui vẻ! 🎉
+            </div>
+            <div class="decoration-hearts">🌷 💝 ☕ 🌺</div>
+            <button onclick="resetPage()">Làm lại 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('nameInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const correctName = 'Nguyễn Phan Thanh Nữ';
+        
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                showGreeting();
+            }
+        });
+
+        nameInput.addEventListener('input', function() {
+            nameInput.classList.remove('error');
+            errorMessage.classList.remove('show');
+        });
+
+        function showGreeting() {
+            const name = nameInput.value.trim();
+            
+            if (name === '') {
+                showError('Vui lòng nhập họ và tên! 💕');
+                return;
+            }
+            
+            if (name.toLowerCase() !== correctName.toLowerCase()) {
+                showError();
+                return;
+            }
+            
+            document.getElementById('userName').textContent = name;
+            document.getElementById('inputSection').classList.remove('visible');
+            document.getElementById('inputSection').classList.add('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('greetingSection').classList.remove('hidden');
+                document.getElementById('greetingSection').classList.add('visible');
+            }, 100);
+        }
+
+        function showError(customMessage) {
+            nameInput.classList.add('error');
+            errorMessage.classList.add('show');
+            
+            if (customMessage) {
+                const originalText = errorMessage.textContent;
+                errorMessage.textContent = customMessage;
+                setTimeout(() => {
+                    errorMessage.textContent = originalText;
+                }, 3000);
+            }
+            
+            setTimeout(() => {
+                nameInput.classList.remove('error');
+            }, 500);
+        }
+
+        function resetPage() {
+            document.getElementById('greetingSection').classList.remove('visible');
+            document.getElementById('greetingSection').classList.add('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('inputSection').classList.remove('hidden');
+                document.getElementById('inputSection').classList.add('visible');
+                nameInput.value = '';
+                nameInput.focus();
+            }, 100);
+        }
+    </script>
+</body>
+</html>
